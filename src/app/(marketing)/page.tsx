@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   // Home = pilier "toiletteur Paris" généraliste (chien + chat), qui chapeaute
-  // les satellites /toilettage-chien-paris et /toilettage-chat-paris. On garde
+  // le satellite /toilettage-chien-paris. On garde
   // "chien" en tête (rank #1 acquis) mais on élargit l'entité au chat pour
   // capter la requête large "toiletteur Paris" (aujourd'hui rank 5-6).
   title: 'Toiletteur chien & chat à Paris 9e - merci murphy® · Spa Paris 75009',
@@ -275,7 +275,7 @@ export default async function HomePage() {
         }}
       />
 
-      <HeroV2 subtitle="merci murphy® propose des services de toilettage, spa et crèche pour chiens et chats à Paris 9, dans un cadre premium dédié au bien-être animal." />
+      <HeroV2 subtitle="merci murphy® propose des services de toilettage, spa et crèche pour chiens à Paris 9, dans un cadre premium dédié au bien-être animal." />
 
       <ShopTeaserV2 products={products} />
 

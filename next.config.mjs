@@ -43,6 +43,8 @@ const nextConfig = {
       { source: '/services-1-1', destination: '/services', permanent: true },
       { source: '/services-1-2', destination: '/services', permanent: true },
       { source: '/etaussi', destination: '/services', permanent: true },
+      // Page satellite chat supprimée — 301 vers le pilier toilettage.
+      { source: '/toilettage-chat-paris', destination: '/', permanent: true },
       { source: '/about', destination: '/concept', permanent: true },
       // Anciens slugs Sanity « maison-poilus-r » (® converti en « r »).
       {

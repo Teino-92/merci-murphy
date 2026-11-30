@@ -216,7 +216,6 @@ interface LinkTarget {
 const STATIC_LINKS: LinkTarget[] = [
   { path: '/toilettage', label: 'Toilettage (toutes les races)' },
   { path: '/toilettage-chien-paris', label: 'Toilettage chien à Paris' },
-  { path: '/toilettage-chat-paris', label: 'Toilettage chat à Paris' },
   { path: '/creche-canine-paris', label: 'Crèche canine à Paris' },
   { path: '/services', label: 'Tous nos services' },
   { path: '/shop', label: 'La boutique' },
