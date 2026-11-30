@@ -109,7 +109,7 @@ export function HeroV2({ subtitle, className }: HeroV2Props) {
         {/* Bandeau */}
         <div className="flex flex-col gap-2 border-t border-charcoal/15 py-5 text-sm text-charcoal/70 sm:flex-row sm:items-baseline sm:justify-between">
           <p className="font-display text-base italic text-charcoal">
-            Vivre heureux avec son chien à Paris.
+            Vivre heureux avec son chien et son chat à Paris.
           </p>
           <address className="not-italic">{SITE_CONFIG.address}</address>
         </div>
