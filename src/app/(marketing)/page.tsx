@@ -3,20 +3,16 @@ export const revalidate = 3600
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  // Home = pilier "toiletteur Paris" généraliste (chien + chat), qui chapeaute
-  // le satellite /toilettage-chien-paris. On garde
-  // "chien" en tête (rank #1 acquis) mais on élargit l'entité au chat pour
-  // capter la requête large "toiletteur Paris" (aujourd'hui rank 5-6).
-  title: 'Toiletteur chien & chat à Paris 9e - merci murphy® · Spa Paris 75009',
+  // Home = pilier "toiletteur chien Paris", qui chapeaute le satellite
+  // /toilettage-chien-paris (rank #1 acquis sur "toiletteur chien Paris").
+  title: 'Toiletteur chien à Paris 9e - merci murphy® · Spa Paris 75009',
   description:
-    'Toiletteur pour chien et chat à Paris 9e (75009), rue Victor Massé. Salon de toilettage premium, bain, spa, crèche et bien-être animal. Sans stress, par des experts.',
+    'Toiletteur pour chien à Paris 9e (75009), rue Victor Massé. Salon de toilettage premium, bain, spa, crèche et bien-être canin. Sans stress, par des experts.',
   keywords: [
     'toiletteur Paris',
     'toiletteur chien Paris',
-    'toiletteur chat Paris',
     'salon de toilettage Paris',
     'toilettage chien Paris',
-    'toilettage chat Paris',
     'spa chien Paris',
   ],
   alternates: {
