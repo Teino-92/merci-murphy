@@ -38,7 +38,6 @@ const SERVICE_LINKS: FooterLink[] = [
   { label: 'Ostéopathie', href: '/services/l-osteopathie' },
   { label: 'Toilettage par race', href: '/toilettage' },
   { label: 'Toiletteur chien Paris', href: '/toilettage-chien-paris' },
-  { label: 'Toiletteur chat Paris', href: '/toilettage-chat-paris' },
 ]
 
 const LEGAL_LINKS: FooterLink[] = [

@@ -69,7 +69,6 @@ ${entry('Revendeurs', '/revendeurs', 'Les points de vente partenaires.')}`,
     `## Pages de référence
 
 ${entry('Toilettage chien à Paris', '/toilettage-chien-paris', 'Prestations de toilettage canin à Paris 9e.')}
-${entry('Toilettage chat à Paris', '/toilettage-chat-paris', 'Prestations de toilettage félin à Paris 9e.')}
 ${entry('Crèche canine à Paris', '/creche-canine-paris', 'Garde et crèche pour chiens à Paris 9e.')}`,
     services.length > 0 &&
       `## Services
