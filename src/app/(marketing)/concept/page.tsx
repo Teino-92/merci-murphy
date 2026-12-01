@@ -33,7 +33,7 @@ export default function ConceptPage() {
     <>
       <PageHeaderV2
         title="merci murphy®"
-        sub="ambassadeur d'un art de vivre partagé entre l'humain et son animal."
+        sub="Des passionnés au service du bien-être de votre chien."
         image={{
           src: '/concept-hero.jpg',
           alt: "L'intérieur de la boutique merci murphy®",
