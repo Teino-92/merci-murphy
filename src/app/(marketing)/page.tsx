@@ -35,10 +35,7 @@ import { PopUpGaleriesLafayette } from '@/components/sections/popup-galeries-laf
 import { getSiteSettings } from '@/sanity/queries/site-settings'
 import { getGroomingTestimonials } from '@/sanity/queries/testimonials'
 
-const HIGHLIGHTED_PRODUCT_HANDLES = [
-  'jouet-de-noel-en-cataire-pour-chat',
-  'peluche-noel-gingerbread-man-et-sapin',
-]
+const HIGHLIGHTED_PRODUCT_HANDLES = ['jouet-de-noel-en-cataire-pour-chat', 'peluche-ginger']
 
 export default async function HomePage() {
   const [services, petlovers, highlighted, settings, latestPosts, groomingTestimonials] =
