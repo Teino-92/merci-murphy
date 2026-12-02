@@ -28,23 +28,36 @@ import { InstagramFeedV2 } from '@/components/sections/instagram-feed-v2'
 import { ServicesV2 } from '@/components/sections/services-v2'
 import { ShopTeaserV2 } from '@/components/sections/shop-teaser-v2'
 import { ValuesV2 } from '@/components/sections/values-v2'
-import { getCollectionByHandle } from '@/lib/shopify'
+import { getCollectionByHandle, getProductsByHandles } from '@/lib/shopify'
 import { getLatestPosts } from '@/sanity/queries/posts'
 import { getAllServices } from '@/sanity/queries/services'
 import { PopUpGaleriesLafayette } from '@/components/sections/popup-galeries-lafayette'
 import { getSiteSettings } from '@/sanity/queries/site-settings'
 import { getGroomingTestimonials } from '@/sanity/queries/testimonials'
 
-export default async function HomePage() {
-  const [services, petlovers, settings, latestPosts, groomingTestimonials] = await Promise.all([
-    getAllServices(),
-    getCollectionByHandle('petlovers'),
-    getSiteSettings(),
-    getLatestPosts(3),
-    getGroomingTestimonials(),
-  ])
+const HIGHLIGHTED_PRODUCT_HANDLES = [
+  'jouet-de-noel-en-cataire-pour-chat',
+  'peluche-noel-gingerbread-man-et-sapin',
+]
 
-  const products = (petlovers?.products.nodes ?? []).filter((p) => p.availableForSale).slice(0, 6)
+export default async function HomePage() {
+  const [services, petlovers, highlighted, settings, latestPosts, groomingTestimonials] =
+    await Promise.all([
+      getAllServices(),
+      getCollectionByHandle('petlovers'),
+      getProductsByHandles(HIGHLIGHTED_PRODUCT_HANDLES),
+      getSiteSettings(),
+      getLatestPosts(3),
+      getGroomingTestimonials(),
+    ])
+
+  const highlightedHandles = new Set(highlighted.map((p) => p.handle))
+  const products = [
+    ...highlighted,
+    ...(petlovers?.products.nodes ?? []).filter((p) => !highlightedHandles.has(p.handle)),
+  ]
+    .filter((p) => p.availableForSale)
+    .slice(0, 6)
   const instagramFeedId = process.env.NEXT_PUBLIC_BEHOLD_FEED_ID
 
   /* ---------------------------
