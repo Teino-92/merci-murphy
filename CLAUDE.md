@@ -24,7 +24,8 @@ Stack choices are final — do not suggest alternatives (see `project/STACK.md`)
 - **Database**: Supabase — `leads` and `newsletter_subscribers` tables, direct queries via `@supabase/ssr`, no ORM
 - **Email**: Resend (booking confirmations + internal notifications)
 - **Booking**: Calendly embed (baths only in V1; all other services use custom form)
-- **Analytics**: Plausible (RGPD-compliant, no cookie banner)
+- **Analytics**: Google Analytics 4 (gtag, Consent Mode via cookie banner) + Vercel Analytics
+- **Google Merchant**: Merchant Widget (store rating badge) on `(shop)` pages; Google Customer Reviews opt-in lives on Shopify's thank-you page, not in this app
 - **Hosting**: Vercel (auto-deploy from GitHub)
 - **Fonts**: Playfair Display (headings) + Inter (body) via `next/font`
 
@@ -121,7 +122,6 @@ RESEND_API_KEY=
 RESEND_AUTH_FROM=
 RESEND_INTERNAL_EMAIL=
 
-NEXT_PUBLIC_PLAUSIBLE_DOMAIN=
 NEXT_PUBLIC_CALENDLY_URL=
 ```
 
