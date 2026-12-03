@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
 import { AuthButton } from '@/components/layout/auth-button'
+import GuirlandeNoel from '@/components/layout/guirlande-noel'
 import { CartIcon } from '@/components/shop/cart-icon'
 import { FOCUS_RING } from '@/components/ui/editorial'
 import { PawStamp } from '@/components/ui/paw-stamp'
@@ -71,6 +72,10 @@ export function NavbarV2({ variant, showBlog = false }: NavbarV2Props) {
   ]
   const showCart = pathname.startsWith('/shop') || (cartData?.totalQuantity ?? 0) > 0
   const isEnseigne = variant === 'enseigne'
+  const noel = process.env.NEXT_PUBLIC_MODE_NOEL === '1'
+  // Fil discret sur le tunnel de réservation (et la page de paiement de l'acompte).
+  const variante =
+    pathname.startsWith('/reservation') || pathname.startsWith('/booking') ? 'fil' : 'murphy'
 
   // Ferme le menu à chaque navigation (ajustement d'état pendant le rendu).
   const [prevPathname, setPrevPathname] = useState(pathname)
@@ -269,8 +274,10 @@ export function NavbarV2({ variant, showBlog = false }: NavbarV2Props) {
               )
             })}
           </ul>
+          {noel && <GuirlandeNoel variante={variante} />}
         </nav>
 
+        {noel && !open && <GuirlandeNoel variante={variante} className="lg:hidden" />}
         {mobilePanel}
       </header>
     )
